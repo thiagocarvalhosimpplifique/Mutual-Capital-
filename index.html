@@ -1,0 +1,480 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FCB71B;--yd:#7A5800;--dark:#0D0E1A;--d2:#12131F;--d3:#1C1D2E;--d4:#252638;--d5:#2E2F42;--wh:#FFFFFF;--g1:#C8CAD8;--g2:#8A8C9E;--g3:#5A5C6E;--green:#1A6B3A;--glt:#2ECC71;--blue:#1B5FA8;--blt:#85B7EB}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+.lp-wrap{background:var(--dark);color:var(--wh);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7}
+.lp-wrap a{color:inherit;text-decoration:none}
+.lp-wrap h1,.lp-wrap h2,.lp-wrap h3,.lp-wrap h4{font-family:'Syne',sans-serif;line-height:1.1}
+.lp-wrap .container{max-width:1100px;margin:0 auto;padding:0 5%}
+.lp-wrap .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--y);margin-bottom:14px}
+.lp-wrap .eyebrow::before{content:'';width:20px;height:2px;background:var(--y);flex-shrink:0}
+
+/* NAV */
+.lp-nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(13,14,26,.98);border-bottom:1px solid rgba(252,183,27,.15);position:sticky;top:0;z-index:100}
+.lp-nav-logo{display:flex;align-items:center;gap:10px}
+.lp-nav-m{width:32px;height:32px;background:var(--y);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lp-nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;letter-spacing:.5px}
+.lp-nav-right{display:flex;align-items:center;gap:16px}
+.lp-nav-link{font-size:12px;color:var(--g2);cursor:pointer;transition:color .2s}
+.lp-nav-link:hover{color:var(--y)}
+.lp-nav-cta{background:var(--y);color:var(--dark);font-family:'Syne',sans-serif;font-weight:700;font-size:12px;padding:9px 18px;letter-spacing:.4px;cursor:pointer;border:none;transition:opacity .2s}
+.lp-nav-cta:hover{opacity:.85}
+
+/* HERO */
+.lp-hero{background:var(--dark);padding:72px 5% 64px;position:relative;overflow:hidden;border-bottom:1px solid rgba(252,183,27,.08)}
+.lp-hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(252,183,27,.05) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(27,95,168,.06) 0%,transparent 60%)}
+.lp-hero-grid{position:absolute;inset:0;pointer-events:none;opacity:.03;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0px,rgba(255,255,255,.5) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0px,rgba(255,255,255,.5) 1px,transparent 1px,transparent 80px)}
+.lp-hero-inner{max-width:680px;position:relative;z-index:1}
+.lp-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(252,183,27,.1);border:1px solid rgba(252,183,27,.25);color:var(--y);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;margin-bottom:28px}
+.lp-dot{width:6px;height:6px;background:var(--y);border-radius:50%;animation:lp-blink 2s ease-in-out infinite}
+@keyframes lp-blink{0%,100%{opacity:1}50%{opacity:.3}}
+.lp-wrap .lp-h1{font-size:clamp(34px,5vw,58px);font-weight:800;margin-bottom:20px;color:var(--wh);letter-spacing:-.5px}
+.lp-wrap .lp-h1 strong{color:var(--y)}
+.lp-lead{font-size:16px;color:var(--g1);line-height:1.75;margin-bottom:14px;max-width:560px}
+.lp-sub{font-size:13px;color:var(--g2);line-height:1.7;max-width:540px;margin-bottom:36px}
+.lp-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.lp-btn-y{background:var(--y);color:var(--dark);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;padding:13px 26px;letter-spacing:.3px;cursor:pointer;border:none;display:inline-block;transition:opacity .2s}
+.lp-btn-y:hover{opacity:.85}
+.lp-btn-o{border:1.5px solid rgba(252,183,27,.35);color:var(--y);font-family:'Syne',sans-serif;font-weight:600;font-size:13px;padding:12px 26px;cursor:pointer;background:transparent;display:inline-block;transition:background .2s}
+.lp-btn-o:hover{background:rgba(252,183,27,.08)}
+.lp-proof{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.lp-pn{display:flex;flex-direction:column}
+.lp-pv{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--y)}
+.lp-pl{font-size:11px;color:var(--g2)}
+.lp-pdiv{width:1px;height:32px;background:rgba(255,255,255,.1)}
+
+/* MODELO */
+.lp-model{padding:80px 5%;background:var(--d2);border-top:1px solid rgba(255,255,255,.05)}
+.lp-model-intro{text-align:center;max-width:600px;margin:0 auto 52px}
+.lp-wrap .lp-model-intro h2{font-size:clamp(24px,3.5vw,34px);font-weight:800;margin-bottom:12px}
+.lp-model-intro p{font-size:14px;color:var(--g1);line-height:1.75}
+.lp-model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.04)}
+.lp-mc{background:var(--d2);padding:32px 24px}
+.lp-mc-num{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:rgba(252,183,27,.1);margin-bottom:4px;line-height:1}
+.lp-mc-ico{width:40px;height:40px;background:rgba(252,183,27,.1);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.lp-wrap .lp-mc h3{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--wh)}
+.lp-mc p{font-size:13px;color:var(--g2);line-height:1.7;margin-bottom:14px}
+.lp-mc-earn{display:inline-flex;align-items:center;background:rgba(252,183,27,.08);border:1px solid rgba(252,183,27,.2);padding:5px 11px;font-size:11px;font-weight:600;color:var(--y)}
+
+/* PERFIS */
+.lp-profiles{padding:80px 5%}
+.lp-profiles-intro{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;margin-bottom:52px}
+.lp-wrap .lp-profiles-intro h2{font-size:clamp(24px,3.5vw,34px);font-weight:800;margin-bottom:12px}
+.lp-profiles-intro p{font-size:14px;color:var(--g1);line-height:1.75}
+.lp-pv-box{background:var(--d3);border:1px solid rgba(255,255,255,.06);padding:24px}
+.lp-pv-title{font-size:10px;font-weight:700;color:var(--y);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.lp-pv-row{display:flex;align-items:stretch}
+.lp-pv-line{width:3px;background:var(--y);flex-shrink:0;margin:4px 12px 4px 0}
+.lp-pv-line-g{background:var(--g3)}
+.lp-pv-c{flex:1;padding:8px 0}
+.lp-pv-lbl{font-size:11px;font-weight:600;color:var(--wh);margin-bottom:2px}
+.lp-pv-desc{font-size:11px;color:var(--g2)}
+.lp-pv-arr{text-align:center;color:var(--y);font-size:13px;padding:3px 0;margin-left:15px}
+
+.lp-pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.lp-pcard{background:var(--d3);border:1px solid rgba(255,255,255,.05);padding:24px 20px;position:relative;overflow:hidden;transition:border-color .25s,transform .2s}
+.lp-pcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--pc,var(--y));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.lp-pcard:hover{border-color:rgba(252,183,27,.22);transform:translateY(-2px)}
+.lp-pcard:hover::after{transform:scaleX(1)}
+.lp-pcard-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.lp-pcard-ico{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--pibg,rgba(252,183,27,.1))}
+.lp-wrap .lp-pcard h3{font-size:14px;font-weight:700;color:var(--wh);margin-bottom:4px}
+.lp-pcard-badge{font-size:9px;font-weight:700;padding:2px 7px;background:rgba(252,183,27,.1);color:var(--y);letter-spacing:.05em}
+.lp-pcard-desc{font-size:12px;color:var(--g2);line-height:1.65;margin-bottom:12px}
+.lp-triggers{border-top:1px solid rgba(255,255,255,.05);padding-top:10px}
+.lp-trig-label{font-size:9px;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.lp-trig-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.lp-trig-list li{font-size:11px;color:var(--g1);display:flex;align-items:flex-start;gap:6px}
+.lp-trig-list li::before{content:'→';color:var(--y);font-size:10px;flex-shrink:0;margin-top:2px}
+
+/* COMO FUNCIONA */
+.lp-how{padding:80px 5%;background:var(--d2);border-top:1px solid rgba(255,255,255,.05)}
+.lp-how-grid{display:grid;grid-template-columns:5fr 4fr;gap:60px;align-items:start}
+.lp-hsteps{display:flex;flex-direction:column}
+.lp-hstep{display:flex;gap:16px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.lp-hstep:last-child{border-bottom:none}
+.lp-hs-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:32px}
+.lp-hs-num{width:32px;height:32px;background:var(--y);font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--dark);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lp-hs-line{flex:1;width:1px;background:rgba(252,183,27,.2);margin-top:4px}
+.lp-hstep:last-child .lp-hs-line{display:none}
+.lp-hs-body{flex:1;padding-top:4px}
+.lp-wrap .lp-hs-body h4{font-size:14px;font-weight:700;margin-bottom:5px}
+.lp-hs-body p{font-size:12px;color:var(--g2);line-height:1.65}
+.lp-hs-tag{display:inline-block;margin-top:7px;font-size:10px;font-weight:600;padding:2px 7px;background:rgba(252,183,27,.08);color:var(--y);letter-spacing:.05em}
+
+.lp-earn-box{background:var(--d3);border:1px solid rgba(255,255,255,.06);padding:28px}
+.lp-earn-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--y);text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.lp-earn-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.lp-earn-row:last-child{border-bottom:none}
+.lp-earn-lbl{font-size:12px;color:var(--g2)}
+.lp-earn-val{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--y)}
+.lp-earn-ex{margin-top:18px;background:rgba(252,183,27,.06);border:1px solid rgba(252,183,27,.15);padding:14px}
+.lp-earn-ex-t{font-size:10px;font-weight:700;color:var(--y);text-transform:uppercase;letter-spacing:.08em;margin-bottom:9px}
+.lp-earn-line{font-size:12px;color:var(--g1);margin-bottom:5px;display:flex;justify-content:space-between}
+.lp-earn-total{margin-bottom:0;border-top:1px solid rgba(255,255,255,.06);padding-top:7px;margin-top:4px;color:var(--y);font-weight:600}
+.lp-earn-note{margin-top:14px;padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);font-size:11px;color:var(--g2);line-height:1.6}
+
+/* FLUXOS */
+.lp-op{padding:80px 5%}
+.lp-op-flows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.lp-oflow{background:var(--d3);border:1px solid rgba(255,255,255,.05);padding:24px}
+.lp-oflow-head{display:flex;align-items:center;gap:9px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.lp-ob-a{font-size:10px;font-weight:700;padding:3px 9px;text-transform:uppercase;letter-spacing:.08em;background:rgba(252,183,27,.12);color:var(--y)}
+.lp-ob-b{font-size:10px;font-weight:700;padding:3px 9px;text-transform:uppercase;letter-spacing:.08em;background:rgba(27,95,168,.15);color:var(--blt)}
+.lp-oflow-t{font-size:12px;font-weight:600;color:var(--wh)}
+.lp-ochain{display:flex;flex-direction:column;gap:5px}
+.lp-onode{background:var(--d4);padding:10px 13px}
+.lp-onode-a{border-left:2px solid var(--y)}
+.lp-onode-b{border-left:2px solid var(--blt)}
+.lp-onode-t{font-size:12px;font-weight:600;color:var(--wh);margin-bottom:2px}
+.lp-onode-s{font-size:11px;color:var(--g2)}
+.lp-oarr-a{text-align:center;color:var(--y);font-size:13px;padding:2px 0}
+.lp-oarr-b{text-align:center;color:var(--blt);font-size:13px;padding:2px 0}
+.lp-op-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.04);margin-top:14px}
+.lp-ospec{background:var(--d3);padding:18px;text-align:center}
+.lp-ospec-v{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--y);margin-bottom:4px}
+.lp-ospec-l{font-size:11px;color:var(--g2)}
+
+/* REG */
+.lp-reg{padding:56px 5%;background:var(--d2);border-top:1px solid rgba(255,255,255,.05)}
+.lp-reg-inner{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.lp-wrap .lp-reg-inner h3{font-size:clamp(18px,2.5vw,24px);font-weight:800;margin-bottom:10px}
+.lp-reg-inner p{font-size:13px;color:var(--g1);line-height:1.75}
+.lp-reg-inner strong{color:var(--y);font-weight:500}
+.lp-reg-kpis{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.lp-reg-kpi{background:var(--d3);border:1px solid rgba(252,183,27,.15);padding:16px 20px;text-align:center;min-width:150px}
+.lp-reg-kpi-v{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--y)}
+.lp-reg-kpi-l{font-size:10px;color:var(--g2);margin-top:4px;line-height:1.4}
+
+/* FORM */
+.lp-form-sec{padding:80px 5%;background:var(--dark);border-top:1px solid rgba(252,183,27,.1)}
+.lp-form-grid{display:grid;grid-template-columns:5fr 4fr;gap:60px;align-items:start}
+.lp-wrap .lp-form-left h2{font-size:clamp(24px,3.5vw,32px);font-weight:800;margin-bottom:12px}
+.lp-form-left>p{font-size:14px;color:var(--g1);line-height:1.75;margin-bottom:24px}
+.lp-form-perks{display:flex;flex-direction:column;gap:12px}
+.lp-fp{display:flex;align-items:flex-start;gap:11px}
+.lp-fp-ico{width:26px;height:26px;background:var(--y);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.lp-fp-t{font-size:13px;font-weight:600;color:var(--wh)}
+.lp-fp-s{font-size:12px;color:var(--g2)}
+.lp-form-box{background:var(--d3);border:1px solid rgba(255,255,255,.06);padding:32px}
+.lp-wrap .lp-form-box-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:22px;color:var(--wh)}
+.lp-frow{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.lp-fg{margin-bottom:13px}
+.lp-wrap label{display:block;font-size:10px;font-weight:700;color:var(--g2);margin-bottom:6px;letter-spacing:.1em;text-transform:uppercase}
+.lp-wrap input,.lp-wrap select,.lp-wrap textarea{width:100%;background:var(--d4);border:1px solid rgba(255,255,255,.08);color:var(--wh);font-family:'Inter',sans-serif;font-size:13px;padding:10px 12px;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.lp-wrap input:focus,.lp-wrap select:focus,.lp-wrap textarea:focus{border-color:rgba(252,183,27,.4)}
+.lp-wrap input::placeholder,.lp-wrap textarea::placeholder{color:var(--g3)}
+.lp-wrap select option{background:var(--d4)}
+.lp-wrap textarea{resize:vertical;min-height:80px;line-height:1.6}
+.lp-form-btn{width:100%;background:var(--y);color:var(--dark);font-family:'Syne',sans-serif;font-weight:800;font-size:14px;padding:14px;border:none;cursor:pointer;letter-spacing:.5px;transition:opacity .2s;margin-top:6px}
+.lp-form-btn:hover{opacity:.87}
+.lp-form-note{text-align:center;font-size:11px;color:var(--g3);margin-top:10px;line-height:1.6}
+
+/* FOOTER */
+.lp-footer{background:var(--d2);border-top:1px solid rgba(255,255,255,.05);padding:28px 5%}
+.lp-footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.lp-footer-logo{display:flex;align-items:center;gap:9px}
+.lp-footer-m{width:26px;height:26px;background:var(--y);display:flex;align-items:center;justify-content:center}
+.lp-footer-brand{font-family:'Syne',sans-serif;font-weight:700;font-size:13px}
+.lp-footer-links{display:flex;gap:20px}
+.lp-footer-links a{font-size:12px;color:var(--g2)}
+.lp-footer-note{font-size:10px;color:var(--g3);line-height:1.6;border-top:1px solid rgba(255,255,255,.04);padding-top:14px}
+
+@media(max-width:860px){
+  .lp-profiles-intro,.lp-how-grid,.lp-form-grid,.lp-reg-inner{grid-template-columns:1fr;gap:36px}
+  .lp-model-grid,.lp-op-flows{grid-template-columns:1fr}
+  .lp-op-specs{grid-template-columns:1fr 1fr}
+  .lp-pgrid{grid-template-columns:1fr}
+}
+@media(max-width:560px){.lp-frow{grid-template-columns:1fr}.lp-wrap .lp-h1{font-size:32px}.lp-footer-links{flex-wrap:wrap;gap:10px}}
+</style>
+
+<div class="lp-wrap">
+
+<!-- NAV -->
+<div class="lp-nav">
+  <div class="lp-nav-logo">
+    <div class="lp-nav-m"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><rect x="1" y="1" width="3.5" height="18" fill="#0D0E1A"/><rect x="1" y="1" width="18" height="3.5" fill="#0D0E1A"/><rect x="15.5" y="1" width="3.5" height="18" fill="#0D0E1A"/><rect x="7.25" y="4.5" width="3.5" height="14.5" fill="#0D0E1A"/></svg></div>
+    <span class="lp-nav-brand">MUTUAL CAPITAL</span>
+  </div>
+  <div class="lp-nav-right">
+    <span class="lp-nav-link" onclick="document.getElementById('lp-perfis').scrollIntoView({behavior:'smooth'})">Perfis</span>
+    <span class="lp-nav-link" onclick="document.getElementById('lp-como').scrollIntoView({behavior:'smooth'})">Como funciona</span>
+    <span class="lp-nav-link" onclick="document.getElementById('lp-comissoes').scrollIntoView({behavior:'smooth'})">Comissões</span>
+    <button class="lp-nav-cta" onclick="document.getElementById('lp-form').scrollIntoView({behavior:'smooth'})">QUERO DISTRIBUIR</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="lp-hero">
+  <div class="lp-hero-bg"></div>
+  <div class="lp-hero-grid"></div>
+  <div class="lp-hero-inner">
+    <div class="lp-badge"><span class="lp-dot"></span>Programa de distribuidores — vagas limitadas por região</div>
+    <h1 class="lp-h1">Sua carteira de clientes.<br><strong>Nossa operação.</strong><br>Você fica com o spread.</h1>
+    <p class="lp-lead">Conecte os seus clientes à infraestrutura de liquidação Pix&nbsp;↔&nbsp;USDT da Mutual Capital. Você indica, nós operamos, você recebe comissão em cima de cada operação — sem precisar ter licença, infraestrutura ou capital próprio.</p>
+    <p class="lp-sub">Para despachantes, corretoras de câmbio, assessores de comex, contadores, consultores financeiros e agentes com carteira de importadores, exportadores ou clientes com patrimônio no exterior.</p>
+    <div class="lp-actions">
+      <button class="lp-btn-y" onclick="document.getElementById('lp-form').scrollIntoView({behavior:'smooth'})">Quero ser distribuidor →</button>
+      <button class="lp-btn-o" onclick="document.getElementById('lp-como').scrollIntoView({behavior:'smooth'})">Ver como funciona</button>
+    </div>
+    <div class="lp-proof">
+      <div class="lp-pn"><span class="lp-pv">R$10M+</span><span class="lp-pl">processados/mês</span></div>
+      <div class="lp-pdiv"></div>
+      <div class="lp-pn"><span class="lp-pv">D+0</span><span class="lp-pl">liquidação 24/7</span></div>
+      <div class="lp-pdiv"></div>
+      <div class="lp-pn"><span class="lp-pv">0,5%</span><span class="lp-pl">spread a partir de</span></div>
+      <div class="lp-pdiv"></div>
+      <div class="lp-pn"><span class="lp-pv">18</span><span class="lp-pl">países atendidos</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODELO DE GANHO -->
+<div class="lp-model" id="lp-comissoes">
+  <div class="lp-model-intro">
+    <span class="eyebrow">Modelo de negócio</span>
+    <h2>Três formas de ganhar como distribuidor</h2>
+    <p>Você não precisa operar nada. Só conectar sua carteira e escolher o modelo que faz mais sentido.</p>
+  </div>
+  <div class="lp-model-grid">
+    <div class="lp-mc"><div class="lp-mc-num">01</div><div class="lp-mc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCB71B" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Comissão por indicação</h3><p>Você indica o cliente, a Mutual opera. A cada operação do seu cliente, você recebe um percentual do spread. Sem integração técnica, sem contrato complexo.</p><span class="lp-mc-earn">0,10 – 0,30% por operação</span></div>
+    <div class="lp-mc"><div class="lp-mc-num">02</div><div class="lp-mc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCB71B" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h3>White-label da mesa OTC</h3><p>Você oferece o serviço com a sua marca. O cliente vê sua empresa como operadora. A Mutual trabalha invisível por trás. Você controla toda a margem.</p><span class="lp-mc-earn">Spread livre — você define o preço</span></div>
+    <div class="lp-mc"><div class="lp-mc-num">03</div><div class="lp-mc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCB71B" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><h3>Provedor de liquidez</h3><p>Você já opera câmbio ou remessas mas não tem liquidez para todos os pedidos USDT. A Mutual é sua câmara de back-office para picos e operações grandes.</p><span class="lp-mc-earn">Spread de atacado por volume</span></div>
+  </div>
+</div>
+
+<!-- PERFIS -->
+<div class="lp-profiles" id="lp-perfis">
+  <div class="lp-profiles-intro">
+    <div>
+      <span class="eyebrow">Quem distribui</span>
+      <h2>Qual é o seu perfil?</h2>
+      <p>Você não precisa entender de cripto. Precisa ter clientes que movem capital entre o Brasil e o exterior — e já sentem a dor do câmbio caro e do Swift lento.</p>
+    </div>
+    <div class="lp-pv-box">
+      <div class="lp-pv-title">Como o distribuidor entra no fluxo</div>
+      <div class="lp-pv-row"><div class="lp-pv-line"></div><div class="lp-pv-c"><div class="lp-pv-lbl">Cliente do distribuidor</div><div class="lp-pv-desc">Importador, produtor rural, empresa com operação no exterior</div></div></div>
+      <div class="lp-pv-arr">↓ apresenta a solução</div>
+      <div class="lp-pv-row"><div class="lp-pv-line"></div><div class="lp-pv-c"><div class="lp-pv-lbl">Distribuidor Mutual</div><div class="lp-pv-desc">Você — conecta, acompanha via dashboard, recebe comissão</div></div></div>
+      <div class="lp-pv-arr" style="color:var(--g3)">↓ executa a operação</div>
+      <div class="lp-pv-row"><div class="lp-pv-line lp-pv-line-g"></div><div class="lp-pv-c"><div class="lp-pv-lbl" style="color:var(--g2)">Mesa OTC Mutual Capital</div><div class="lp-pv-desc">Opera, liquida, emite nota de câmbio e repassa comissão</div></div></div>
+    </div>
+  </div>
+
+  <div class="lp-pgrid">
+    <div class="lp-pcard" style="--pc:#EF9F27;--pibg:rgba(133,79,11,.12)">
+      <div class="lp-pcard-head"><div class="lp-pcard-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF9F27" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div><div><h3>Despachante aduaneiro</h3><span class="lp-pcard-badge">ALTO POTENCIAL</span></div></div>
+      <p class="lp-pcard-desc">Você coordena o processo de importação para dezenas de clientes. Cada um deles paga câmbio mensalmente para liquidar fornecedores no exterior. Um contrato com a Mutual conecta toda a sua carteira — você vira o parceiro de câmbio deles sem montar nada do zero.</p>
+      <div class="lp-triggers"><div class="lp-trig-label">Momentos de abordagem</div><ul class="lp-trig-list"><li>Cliente reclama do prazo ou custo do câmbio bancário</li><li>Na DI — cliente precisa pagar fornecedor urgente para liberar carga</li><li>No fechamento do câmbio da DI — você já está na conversa</li></ul></div>
+    </div>
+    <div class="lp-pcard" style="--pc:#FCB71B;--pibg:rgba(252,183,27,.1)">
+      <div class="lp-pcard-head"><div class="lp-pcard-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCB71B" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><h3>Corretora de câmbio</h3><span class="lp-pcard-badge">WHITE-LABEL</span></div></div>
+      <p class="lp-pcard-desc">Você tem licença Bacen e carteira de clientes, mas não tem infraestrutura para operar Pix&nbsp;↔&nbsp;USDT. A Mutual opera por trás sob sua marca — você define o spread para o cliente e fica com toda a diferença acima do nosso custo de atacado.</p>
+      <div class="lp-triggers"><div class="lp-trig-label">Casos de uso da carteira</div><ul class="lp-trig-list"><li>Cliente quer converter USDT em BRL sem passar por exchange</li><li>Empresa pedindo liquidação D+0 que banco não entrega</li><li>BCB 520/2025 exigindo estrutura cripto — você já tem a solução</li></ul></div>
+    </div>
+    <div class="lp-pcard" style="--pc:#85B7EB;--pibg:rgba(27,95,168,.12)">
+      <div class="lp-pcard-head"><div class="lp-pcard-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#85B7EB" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div><h3>Consultor de comex / assessor financeiro</h3><span class="lp-pcard-badge">COMISSÃO RECORRENTE</span></div></div>
+      <p class="lp-pcard-desc">Você orienta empresas em operações internacionais. Seus clientes pagam câmbio todo mês. Ao indicar a mesa da Mutual, você agrega valor ao serviço e recebe comissão recorrente enquanto o cliente operar.</p>
+      <div class="lp-triggers"><div class="lp-trig-label">Perfis da sua carteira</div><ul class="lp-trig-list"><li>PME exportadora que recebe USD e quer liquidar em BRL mais barato</li><li>Empresa com fornecedor no exterior que paga Swift mensalmente</li><li>Cliente com USDT que precisa converter para BRL com nota de câmbio</li></ul></div>
+    </div>
+    <div class="lp-pcard" style="--pc:#2ECC71;--pibg:rgba(26,107,58,.1)">
+      <div class="lp-pcard-head"><div class="lp-pcard-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><h3>Contador e escritório contábil</h3><span class="lp-pcard-badge">CARTEIRA NATURAL</span></div></div>
+      <p class="lp-pcard-desc">Você vê mensalmente o extrato cambial dos clientes importadores. Sabe exatamente quem paga mais do que deveria em spread bancário. É a posição mais privilegiada para indicar — a confiança já existe, a conversa é natural.</p>
+      <div class="lp-triggers"><div class="lp-trig-label">Gatilhos de abordagem</div><ul class="lp-trig-list"><li>Fechamento do balanço — spread cambial aparece como custo evitável</li><li>Cliente declara rendimentos no exterior — precisa de nota de câmbio</li><li>Empresa começa a importar — momento ideal para apresentar alternativa</li></ul></div>
+    </div>
+    <div class="lp-pcard" style="--pc:#AFA9EC;--pibg:rgba(60,52,137,.1)">
+      <div class="lp-pcard-head"><div class="lp-pcard-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#AFA9EC" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div><h3>Agente de remessa e relocation</h3><span class="lp-pcard-badge">VOLUME CONTÍNUO</span></div></div>
+      <p class="lp-pcard-desc">Você atende brasileiros que moram fora ou estrangeiros no Brasil. Remessa mensal para família, aluguel, investimento — fluxo previsível e recorrente. A Mutual entrega 5× mais barato que o banco nesses corredores.</p>
+      <div class="lp-triggers"><div class="lp-trig-label">Corredores de maior potencial</div><ul class="lp-trig-list"><li>Paraguai → Brasil: brasiguaios no agronegócio, pico março/setembro</li><li>Portugal, UK, Alemanha → Brasil: remessa familiar mensal</li><li>Brasil → exterior: importador pagando fornecedor, expatriado</li></ul></div>
+    </div>
+    <div class="lp-pcard" style="--pc:#FF6B6B;--pibg:rgba(139,0,0,.1)">
+      <div class="lp-pcard-head"><div class="lp-pcard-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><h3>Fintech e exchange de cripto</h3><span class="lp-pcard-badge">LIQUIDEZ SPOT</span></div></div>
+      <p class="lp-pcard-desc">Você tem usuários que querem converter USDT&nbsp;↔&nbsp;BRL mas não tem liquidez para todas as ordens. A Mutual é seu provedor de back-office — você foca na experiência, nós fazemos o settlement.</p>
+      <div class="lp-triggers"><div class="lp-trig-label">Modelos de integração</div><ul class="lp-trig-list"><li>API de liquidação para ordens acima de R$50k</li><li>Overflow de volume em momentos de pico sem slippage</li><li>BCB 520: estrutura local obrigatória até nov/2026 — somos o parceiro</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="lp-how" id="lp-como">
+  <div class="container">
+    <div class="lp-how-grid">
+      <div>
+        <span class="eyebrow">Passo a passo</span>
+        <h2 style="font-size:clamp(22px,3vw,32px);font-weight:800;margin-bottom:36px">Como funciona na prática</h2>
+        <div class="lp-hsteps">
+          <div class="lp-hstep"><div class="lp-hs-left"><div class="lp-hs-num">1</div><div class="lp-hs-line"></div></div><div class="lp-hs-body"><h4>Você se cadastra como distribuidor</h4><p>Preenche o formulário abaixo. Nossa equipe entra em contato em até 48h, entende o perfil da sua carteira e define o modelo de parceria mais adequado.</p><span class="lp-hs-tag">Sem custo de entrada</span></div></div>
+          <div class="lp-hstep"><div class="lp-hs-left"><div class="lp-hs-num">2</div><div class="lp-hs-line"></div></div><div class="lp-hs-body"><h4>Assinamos o contrato de distribuição</h4><p>Contrato simples, sem exclusividade. Define sua comissão por tipo de operação e o modelo de reporte. Você pode indicar para qualquer cliente da carteira.</p><span class="lp-hs-tag">Sem exclusividade de mercado</span></div></div>
+          <div class="lp-hstep"><div class="lp-hs-left"><div class="lp-hs-num">3</div><div class="lp-hs-line"></div></div><div class="lp-hs-body"><h4>Você apresenta a operação para o seu cliente</h4><p>Fornecemos material de vendas, simuladores de custo e suporte técnico. Você não precisa entender de USDT — entende de câmbio caro, e isso basta.</p><span class="lp-hs-tag">Material de vendas incluso</span></div></div>
+          <div class="lp-hstep"><div class="lp-hs-left"><div class="lp-hs-num">4</div><div class="lp-hs-line"></div></div><div class="lp-hs-body"><h4>Cliente opera, você acompanha e recebe</h4><p>Cada operação do seu cliente aparece no seu painel em tempo real. Repasse automático todo dia 10.</p><span class="lp-hs-tag">Dashboard em tempo real</span></div></div>
+        </div>
+      </div>
+      <div class="lp-earn-box">
+        <div class="lp-earn-title">Simulação de comissão mensal</div>
+        <div class="lp-earn-row"><span class="lp-earn-lbl">Volume mensal da carteira</span><span class="lp-earn-val">R$ 5M</span></div>
+        <div class="lp-earn-row"><span class="lp-earn-lbl">Spread cobrado do cliente</span><span class="lp-earn-val">1,0%</span></div>
+        <div class="lp-earn-row"><span class="lp-earn-lbl">Custo de atacado Mutual</span><span class="lp-earn-val">0,65%</span></div>
+        <div class="lp-earn-row"><span class="lp-earn-lbl">Sua margem</span><span class="lp-earn-val">0,35%</span></div>
+        <div class="lp-earn-ex">
+          <div class="lp-earn-ex-t">Resultado estimado</div>
+          <div class="lp-earn-line"><span>5 clientes × R$1M médio</span><span>R$ 5M/mês</span></div>
+          <div class="lp-earn-line"><span>Comissão 0,35% sobre volume</span><span>R$ 17.500</span></div>
+          <div class="lp-earn-line lp-earn-total"><span>Projeção anual</span><span>R$ 210.000</span></div>
+        </div>
+        <div class="lp-earn-note">Distribuidores acima de R$20M/mês negociam custo de atacado menor — aumentando sua margem.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLUXOS -->
+<div class="lp-op">
+  <div class="container">
+    <span class="eyebrow">O que você distribui</span>
+    <h2 style="font-size:clamp(22px,3vw,32px);font-weight:800;margin-bottom:8px">A operação por trás do produto</h2>
+    <p style="font-size:14px;color:var(--g1);max-width:520px;line-height:1.7">Dois fluxos diretos. Seu cliente envia de um lado, recebe do outro — você não toca no capital.</p>
+    <div class="lp-op-flows">
+      <div class="lp-oflow">
+        <div class="lp-oflow-head"><span class="lp-ob-a">Fluxo A</span><span class="lp-oflow-t">Recebe USDT → liquida BRL no Brasil via Pix</span></div>
+        <div class="lp-ochain">
+          <div class="lp-onode lp-onode-a"><div class="lp-onode-t">Cliente envia USDT</div><div class="lp-onode-s">Via wallet TRC-20 ou ERC-20 · custo ~$1 · 2–5 min</div></div>
+          <div class="lp-oarr-a">↓</div>
+          <div class="lp-onode lp-onode-a"><div class="lp-onode-t">Mesa converte USDT → BRL</div><div class="lp-onode-s">Cotação travada · spread acordado com o distribuidor</div></div>
+          <div class="lp-oarr-a">↓</div>
+          <div class="lp-onode lp-onode-a"><div class="lp-onode-t">Liquidação via Pix ou TED</div><div class="lp-onode-s">D+0 · qualquer banco · sem limite · nota de câmbio automática</div></div>
+        </div>
+      </div>
+      <div class="lp-oflow">
+        <div class="lp-oflow-head"><span class="lp-ob-b">Fluxo B</span><span class="lp-oflow-t">Envia BRL via Pix → recebe USDT no exterior</span></div>
+        <div class="lp-ochain">
+          <div class="lp-onode lp-onode-b"><div class="lp-onode-t">Cliente envia BRL via Pix</div><div class="lp-onode-s">Para conta da mesa no Brasil · imediato · sem burocracia</div></div>
+          <div class="lp-oarr-b">↓</div>
+          <div class="lp-onode lp-onode-b"><div class="lp-onode-t">Mesa converte BRL → USDT</div><div class="lp-onode-s">Spread acordado · cotação travada · sem slippage</div></div>
+          <div class="lp-oarr-b">↓</div>
+          <div class="lp-onode lp-onode-b"><div class="lp-onode-t">USDT enviado para wallet indicada</div><div class="lp-onode-s">Fornecedor no exterior, wallet pessoal, exchange · D+0</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="lp-op-specs">
+      <div class="lp-ospec"><div class="lp-ospec-v">D+0</div><div class="lp-ospec-l">Liquidação 24/7, sem horário bancário</div></div>
+      <div class="lp-ospec"><div class="lp-ospec-v">0,5%</div><div class="lp-ospec-l">Spread atacado a partir de R$500k/mês</div></div>
+      <div class="lp-ospec"><div class="lp-ospec-v">KYC</div><div class="lp-ospec-l">Onboarding do cliente feito pela Mutual</div></div>
+      <div class="lp-ospec"><div class="lp-ospec-v">Nota</div><div class="lp-ospec-l">Nota de câmbio automática por operação</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGULAÇÃO -->
+<div class="lp-reg">
+  <div class="container">
+    <div class="lp-reg-inner">
+      <div>
+        <span class="eyebrow">Regulação 2026</span>
+        <h3>Você distribui dentro do marco regulatório</h3>
+        <p>As Resoluções BCB 519, 520 e 521 (nov/2025) equipararam USDT a câmbio. Nossa operação está em conformidade — KYC, AML, nota de câmbio e reporte ao Bacen a partir de maio/2026.<br><br>Como distribuidor, você não precisa ter licença PSAV. Você opera sob o guarda-chuva regulatório da Mutual Capital. <strong>Fornecemos toda a documentação para que seus clientes declarem corretamente à Receita Federal.</strong></p>
+      </div>
+      <div class="lp-reg-kpis">
+        <div class="lp-reg-kpi"><div class="lp-reg-kpi-v">Nov/26</div><div class="lp-reg-kpi-l">Prazo para exchanges internacionais se estruturarem no Brasil</div></div>
+        <div class="lp-reg-kpi"><div class="lp-reg-kpi-v">3,5%</div><div class="lp-reg-kpi-l">IOF sobre BRL→USDT já incluso na precificação</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="lp-form-sec" id="lp-form">
+  <div class="container">
+    <div class="lp-form-grid">
+      <div class="lp-form-left">
+        <span class="eyebrow">Candidatura</span>
+        <h2>Quero distribuir a mesa Mutual</h2>
+        <p>Nossa equipe retorna em até 48h com uma proposta personalizada para o perfil da sua carteira. Sem compromisso, sem custo de entrada.</p>
+        <div class="lp-form-perks">
+          <div class="lp-fp"><div class="lp-fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0D0E1A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="lp-fp-t">Sem custo de entrada ou mensalidade</div><div class="lp-fp-s">Você só ganha quando seu cliente opera</div></div></div>
+          <div class="lp-fp"><div class="lp-fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0D0E1A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="lp-fp-t">Dashboard com comissões em tempo real</div><div class="lp-fp-s">Acompanhe cada operação e o saldo acumulado</div></div></div>
+          <div class="lp-fp"><div class="lp-fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0D0E1A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="lp-fp-t">Repasse automático todo dia 10</div><div class="lp-fp-s">Transferência para sua conta sem precisar solicitar</div></div></div>
+          <div class="lp-fp"><div class="lp-fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0D0E1A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="lp-fp-t">Suporte técnico e comercial dedicado</div><div class="lp-fp-s">Operador que conhece sua carteira, via WhatsApp</div></div></div>
+        </div>
+      </div>
+      <div class="lp-form-box">
+        <div class="lp-form-box-title">Formulário de cadastro</div>
+        <form onsubmit="lpSubmit(event)">
+          <div class="lp-frow">
+            <div class="lp-fg"><label>Nome</label><input type="text" placeholder="Seu nome" required></div>
+            <div class="lp-fg"><label>Empresa</label><input type="text" placeholder="Nome da empresa" required></div>
+          </div>
+          <div class="lp-frow">
+            <div class="lp-fg"><label>E-mail</label><input type="email" placeholder="voce@empresa.com" required></div>
+            <div class="lp-fg"><label>WhatsApp</label><input type="tel" placeholder="+55 (11) 9 9999-9999"></div>
+          </div>
+          <div class="lp-fg">
+            <label>Seu perfil de distribuidor</label>
+            <select required>
+              <option value="" disabled selected>Selecione</option>
+              <option>Despachante aduaneiro</option>
+              <option>Corretora de câmbio</option>
+              <option>Consultor de comex</option>
+              <option>Assessor financeiro / wealth</option>
+              <option>Escritório contábil</option>
+              <option>Agente de remessa / relocation</option>
+              <option>Fintech / exchange de cripto</option>
+              <option>Outro intermediário financeiro</option>
+            </select>
+          </div>
+          <div class="lp-frow">
+            <div class="lp-fg">
+              <label>Volume mensal da carteira</label>
+              <select>
+                <option value="" disabled selected>Estimativa</option>
+                <option>Até R$ 500k</option>
+                <option>R$ 500k – R$ 2M</option>
+                <option>R$ 2M – R$ 10M</option>
+                <option>R$ 10M – R$ 30M</option>
+                <option>Acima de R$ 30M</option>
+              </select>
+            </div>
+            <div class="lp-fg">
+              <label>Modelo de interesse</label>
+              <select>
+                <option value="" disabled selected>Selecione</option>
+                <option>Indicação com comissão</option>
+                <option>White-label (minha marca)</option>
+                <option>Provedor de liquidez</option>
+                <option>Ainda não sei — quero conversar</option>
+              </select>
+            </div>
+          </div>
+          <div class="lp-fg"><label>Perfil da carteira (opcional)</label><textarea placeholder="Descreva brevemente quem são seus clientes e como movem capital entre o Brasil e o exterior..."></textarea></div>
+          <button type="submit" class="lp-form-btn" id="lp-submit-btn">ENVIAR CANDIDATURA →</button>
+          <p class="lp-form-note">Sem custo de entrada. Retorno em até 48h úteis.<br>Seus dados são protegidos e nunca compartilhados.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="lp-footer">
+  <div class="container">
+    <div class="lp-footer-inner">
+      <div class="lp-footer-logo"><div class="lp-footer-m"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><rect x="1" y="1" width="3.5" height="18" fill="#0D0E1A"/><rect x="1" y="1" width="18" height="3.5" fill="#0D0E1A"/><rect x="15.5" y="1" width="3.5" height="18" fill="#0D0E1A"/><rect x="7.25" y="4.5" width="3.5" height="14.5" fill="#0D0E1A"/></svg></div><span class="lp-footer-brand">MUTUAL CAPITAL — Infraestrutura financeira</span></div>
+      <div class="lp-footer-links"><a href="https://mutualcapital.com.br">mutualcapital.com.br</a><a href="#">Privacidade</a><a href="#">Termos</a></div>
+    </div>
+    <p class="lp-footer-note">© 2026 Mutual Capital. Operações com USDT são equiparadas a câmbio conforme Resolução BCB 521/2025. Distribuidores operam sob o guarda-chuva regulatório da Mutual Capital — não é necessária licença PSAV individual. Sujeito a contrato de distribuição e aprovação de cadastro.</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function lpSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('lp-submit-btn');
+  btn.textContent='ENVIANDO...';btn.disabled=true;
+  setTimeout(()=>{btn.textContent='✓ CANDIDATURA RECEBIDA — RETORNAMOS EM ATÉ 48H';btn.style.background='#1A6B3A';btn.style.color='#fff';btn.style.opacity='1'},900);
+}
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';io.unobserve(x.target)}})},{threshold:.08});
+document.querySelectorAll('.lp-pcard,.lp-mc,.lp-hstep,.lp-fp,.lp-oflow,.lp-ospec').forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(14px)';el.style.transition=`opacity .4s ease ${(i%6)*.07}s,transform .4s ease ${(i%6)*.07}s`;io.observe(el)});
+</script>
